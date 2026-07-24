@@ -1,212 +1,293 @@
-| Type Definitions in package "sql"                                                | v1api20211101 |
-|----------------------------------------------------------------------------------|---------------|
-| APIVersion                                                                       | v1api20211101 |
-| AdministratorProperties                                                          | v1api20211101 |
-| AdministratorProperties_AdministratorType                                        | v1api20211101 |
-| AdministratorProperties_AdministratorType_STATUS                                 | v1api20211101 |
-| AdministratorProperties_STATUS                                                   | v1api20211101 |
-| AdvancedThreatProtectionProperties                                               | v1api20211101 |
-| AdvancedThreatProtectionProperties_STATUS                                        | v1api20211101 |
-| AdvancedThreatProtectionProperties_State                                         | v1api20211101 |
-| AdvancedThreatProtectionProperties_State_STATUS                                  | v1api20211101 |
-| AzureADOnlyAuthProperties                                                        | v1api20211101 |
-| AzureADOnlyAuthProperties_STATUS                                                 | v1api20211101 |
-| BackupShortTermRetentionPolicyProperties                                         | v1api20211101 |
-| BackupShortTermRetentionPolicyProperties_DiffBackupIntervalInHours               | v1api20211101 |
-| BackupShortTermRetentionPolicyProperties_DiffBackupIntervalInHours_STATUS        | v1api20211101 |
-| BackupShortTermRetentionPolicyProperties_STATUS                                  | v1api20211101 |
-| BaseLongTermRetentionPolicyProperties                                            | v1api20211101 |
-| BaseLongTermRetentionPolicyProperties_STATUS                                     | v1api20211101 |
-| DatabaseBlobAuditingPolicyProperties                                             | v1api20211101 |
-| DatabaseBlobAuditingPolicyProperties_STATUS                                      | v1api20211101 |
-| DatabaseBlobAuditingPolicyProperties_State                                       | v1api20211101 |
-| DatabaseBlobAuditingPolicyProperties_State_STATUS                                | v1api20211101 |
-| DatabaseIdentity                                                                 | v1api20211101 |
-| DatabaseIdentity_STATUS                                                          | v1api20211101 |
-| DatabaseIdentity_Type                                                            | v1api20211101 |
-| DatabaseIdentity_Type_STATUS                                                     | v1api20211101 |
-| DatabaseProperties                                                               | v1api20211101 |
-| DatabaseProperties_CatalogCollation                                              | v1api20211101 |
-| DatabaseProperties_CatalogCollation_STATUS                                       | v1api20211101 |
-| DatabaseProperties_CreateMode                                                    | v1api20211101 |
-| DatabaseProperties_CreateMode_STATUS                                             | v1api20211101 |
-| DatabaseProperties_CurrentBackupStorageRedundancy_STATUS                         | v1api20211101 |
-| DatabaseProperties_LicenseType                                                   | v1api20211101 |
-| DatabaseProperties_LicenseType_STATUS                                            | v1api20211101 |
-| DatabaseProperties_ReadScale                                                     | v1api20211101 |
-| DatabaseProperties_ReadScale_STATUS                                              | v1api20211101 |
-| DatabaseProperties_RequestedBackupStorageRedundancy                              | v1api20211101 |
-| DatabaseProperties_RequestedBackupStorageRedundancy_STATUS                       | v1api20211101 |
-| DatabaseProperties_STATUS                                                        | v1api20211101 |
-| DatabaseProperties_SampleName                                                    | v1api20211101 |
-| DatabaseProperties_SampleName_STATUS                                             | v1api20211101 |
-| DatabaseProperties_SecondaryType                                                 | v1api20211101 |
-| DatabaseProperties_SecondaryType_STATUS                                          | v1api20211101 |
-| DatabaseProperties_Status_STATUS                                                 | v1api20211101 |
-| DatabaseSecurityAlertPoliciesSecurityAlertsPolicyProperties                      | v1api20211101 |
-| DatabaseSecurityAlertPoliciesSecurityAlertsPolicyProperties_STATUS               | v1api20211101 |
-| DatabaseSecurityAlertPoliciesSecurityAlertsPolicyProperties_State                | v1api20211101 |
-| DatabaseSecurityAlertPoliciesSecurityAlertsPolicyProperties_State_STATUS         | v1api20211101 |
-| DatabaseUserIdentity_STATUS                                                      | v1api20211101 |
-| DatabaseVulnerabilityAssessmentsDatabaseVulnerabilityAssessmentProperties        | v1api20211101 |
-| DatabaseVulnerabilityAssessmentsDatabaseVulnerabilityAssessmentProperties_STATUS | v1api20211101 |
-| ElasticPoolPerDatabaseSettings                                                   | v1api20211101 |
-| ElasticPoolPerDatabaseSettings_STATUS                                            | v1api20211101 |
-| ElasticPoolProperties                                                            | v1api20211101 |
-| ElasticPoolProperties_LicenseType                                                | v1api20211101 |
-| ElasticPoolProperties_LicenseType_STATUS                                         | v1api20211101 |
-| ElasticPoolProperties_STATUS                                                     | v1api20211101 |
-| ElasticPoolProperties_State_STATUS                                               | v1api20211101 |
-| FailoverGroupProperties                                                          | v1api20211101 |
-| FailoverGroupProperties_ReplicationRole_STATUS                                   | v1api20211101 |
-| FailoverGroupProperties_STATUS                                                   | v1api20211101 |
-| FailoverGroupReadOnlyEndpoint                                                    | v1api20211101 |
-| FailoverGroupReadOnlyEndpoint_FailoverPolicy                                     | v1api20211101 |
-| FailoverGroupReadOnlyEndpoint_FailoverPolicy_STATUS                              | v1api20211101 |
-| FailoverGroupReadOnlyEndpoint_STATUS                                             | v1api20211101 |
-| FailoverGroupReadWriteEndpoint                                                   | v1api20211101 |
-| FailoverGroupReadWriteEndpoint_FailoverPolicy                                    | v1api20211101 |
-| FailoverGroupReadWriteEndpoint_FailoverPolicy_STATUS                             | v1api20211101 |
-| FailoverGroupReadWriteEndpoint_STATUS                                            | v1api20211101 |
-| IPv6ServerFirewallRuleProperties                                                 | v1api20211101 |
-| IPv6ServerFirewallRuleProperties_STATUS                                          | v1api20211101 |
-| OutboundFirewallRuleProperties_STATUS                                            | v1api20211101 |
-| PartnerInfo                                                                      | v1api20211101 |
-| PartnerInfo_ReplicationRole_STATUS                                               | v1api20211101 |
-| PartnerInfo_STATUS                                                               | v1api20211101 |
-| PrivateEndpointConnectionProperties_ProvisioningState_STATUS                     | v1api20211101 |
-| PrivateEndpointConnectionProperties_STATUS                                       | v1api20211101 |
-| PrivateEndpointProperty_STATUS                                                   | v1api20211101 |
-| PrivateLinkServiceConnectionStateProperty_ActionsRequired_STATUS                 | v1api20211101 |
-| PrivateLinkServiceConnectionStateProperty_STATUS                                 | v1api20211101 |
-| PrivateLinkServiceConnectionStateProperty_Status_STATUS                          | v1api20211101 |
-| ResourceIdentity                                                                 | v1api20211101 |
-| ResourceIdentity_STATUS                                                          | v1api20211101 |
-| ResourceIdentity_Type                                                            | v1api20211101 |
-| ResourceIdentity_Type_STATUS                                                     | v1api20211101 |
-| Server                                                                           | v1api20211101 |
-| ServerBlobAuditingPolicyProperties                                               | v1api20211101 |
-| ServerBlobAuditingPolicyProperties_STATUS                                        | v1api20211101 |
-| ServerBlobAuditingPolicyProperties_State                                         | v1api20211101 |
-| ServerBlobAuditingPolicyProperties_State_STATUS                                  | v1api20211101 |
-| ServerConnectionPolicyProperties                                                 | v1api20211101 |
-| ServerConnectionPolicyProperties_ConnectionType                                  | v1api20211101 |
-| ServerConnectionPolicyProperties_ConnectionType_STATUS                           | v1api20211101 |
-| ServerConnectionPolicyProperties_STATUS                                          | v1api20211101 |
-| ServerExternalAdministrator                                                      | v1api20211101 |
-| ServerExternalAdministrator_AdministratorType                                    | v1api20211101 |
-| ServerExternalAdministrator_AdministratorType_STATUS                             | v1api20211101 |
-| ServerExternalAdministrator_PrincipalType                                        | v1api20211101 |
-| ServerExternalAdministrator_PrincipalType_STATUS                                 | v1api20211101 |
-| ServerExternalAdministrator_STATUS                                               | v1api20211101 |
-| ServerFirewallRuleProperties                                                     | v1api20211101 |
-| ServerFirewallRuleProperties_STATUS                                              | v1api20211101 |
-| ServerPrivateEndpointConnection_STATUS                                           | v1api20211101 |
-| ServerProperties                                                                 | v1api20211101 |
-| ServerProperties_PublicNetworkAccess                                             | v1api20211101 |
-| ServerProperties_PublicNetworkAccess_STATUS                                      | v1api20211101 |
-| ServerProperties_RestrictOutboundNetworkAccess                                   | v1api20211101 |
-| ServerProperties_RestrictOutboundNetworkAccess_STATUS                            | v1api20211101 |
-| ServerProperties_STATUS                                                          | v1api20211101 |
-| ServerProperties_WorkspaceFeature_STATUS                                         | v1api20211101 |
-| ServerSecurityAlertPoliciesSecurityAlertsPolicyProperties                        | v1api20211101 |
-| ServerSecurityAlertPoliciesSecurityAlertsPolicyProperties_STATUS                 | v1api20211101 |
-| ServerSecurityAlertPoliciesSecurityAlertsPolicyProperties_State                  | v1api20211101 |
-| ServerSecurityAlertPoliciesSecurityAlertsPolicyProperties_State_STATUS           | v1api20211101 |
-| ServerVulnerabilityAssessmentProperties                                          | v1api20211101 |
-| ServerVulnerabilityAssessmentProperties_STATUS                                   | v1api20211101 |
-| Server_STATUS                                                                    | v1api20211101 |
-| Server_Spec                                                                      | v1api20211101 |
-| ServersAdministrator                                                             | v1api20211101 |
-| ServersAdministrator_STATUS                                                      | v1api20211101 |
-| ServersAdministrator_Spec                                                        | v1api20211101 |
-| ServersAdvancedThreatProtectionSetting                                           | v1api20211101 |
-| ServersAdvancedThreatProtectionSetting_STATUS                                    | v1api20211101 |
-| ServersAdvancedThreatProtectionSetting_Spec                                      | v1api20211101 |
-| ServersAuditingSetting                                                           | v1api20211101 |
-| ServersAuditingSetting_STATUS                                                    | v1api20211101 |
-| ServersAuditingSetting_Spec                                                      | v1api20211101 |
-| ServersAzureADOnlyAuthentication                                                 | v1api20211101 |
-| ServersAzureADOnlyAuthentication_STATUS                                          | v1api20211101 |
-| ServersAzureADOnlyAuthentication_Spec                                            | v1api20211101 |
-| ServersConnectionPolicy                                                          | v1api20211101 |
-| ServersConnectionPolicy_STATUS                                                   | v1api20211101 |
-| ServersConnectionPolicy_Spec                                                     | v1api20211101 |
-| ServersDatabase                                                                  | v1api20211101 |
-| ServersDatabase_STATUS                                                           | v1api20211101 |
-| ServersDatabase_Spec                                                             | v1api20211101 |
-| ServersDatabasesAdvancedThreatProtectionSetting                                  | v1api20211101 |
-| ServersDatabasesAdvancedThreatProtectionSetting_STATUS                           | v1api20211101 |
-| ServersDatabasesAdvancedThreatProtectionSetting_Spec                             | v1api20211101 |
-| ServersDatabasesAuditingSetting                                                  | v1api20211101 |
-| ServersDatabasesAuditingSetting_STATUS                                           | v1api20211101 |
-| ServersDatabasesAuditingSetting_Spec                                             | v1api20211101 |
-| ServersDatabasesBackupLongTermRetentionPolicy                                    | v1api20211101 |
-| ServersDatabasesBackupLongTermRetentionPolicy_STATUS                             | v1api20211101 |
-| ServersDatabasesBackupLongTermRetentionPolicy_Spec                               | v1api20211101 |
-| ServersDatabasesBackupShortTermRetentionPolicy                                   | v1api20211101 |
-| ServersDatabasesBackupShortTermRetentionPolicy_STATUS                            | v1api20211101 |
-| ServersDatabasesBackupShortTermRetentionPolicy_Spec                              | v1api20211101 |
-| ServersDatabasesSecurityAlertPolicy                                              | v1api20211101 |
-| ServersDatabasesSecurityAlertPolicy_STATUS                                       | v1api20211101 |
-| ServersDatabasesSecurityAlertPolicy_Spec                                         | v1api20211101 |
-| ServersDatabasesTransparentDataEncryption                                        | v1api20211101 |
-| ServersDatabasesTransparentDataEncryption_STATUS                                 | v1api20211101 |
-| ServersDatabasesTransparentDataEncryption_Spec                                   | v1api20211101 |
-| ServersDatabasesVulnerabilityAssessment                                          | v1api20211101 |
-| ServersDatabasesVulnerabilityAssessment_STATUS                                   | v1api20211101 |
-| ServersDatabasesVulnerabilityAssessment_Spec                                     | v1api20211101 |
-| ServersElasticPool                                                               | v1api20211101 |
-| ServersElasticPool_STATUS                                                        | v1api20211101 |
-| ServersElasticPool_Spec                                                          | v1api20211101 |
-| ServersFailoverGroup                                                             | v1api20211101 |
-| ServersFailoverGroup_STATUS                                                      | v1api20211101 |
-| ServersFailoverGroup_Spec                                                        | v1api20211101 |
-| ServersFirewallRule                                                              | v1api20211101 |
-| ServersFirewallRule_STATUS                                                       | v1api20211101 |
-| ServersFirewallRule_Spec                                                         | v1api20211101 |
-| ServersIPV6FirewallRule                                                          | v1api20211101 |
-| ServersIPV6FirewallRule_STATUS                                                   | v1api20211101 |
-| ServersIPV6FirewallRule_Spec                                                     | v1api20211101 |
-| ServersOutboundFirewallRule                                                      | v1api20211101 |
-| ServersOutboundFirewallRule_STATUS                                               | v1api20211101 |
-| ServersOutboundFirewallRule_Spec                                                 | v1api20211101 |
-| ServersSecurityAlertPolicy                                                       | v1api20211101 |
-| ServersSecurityAlertPolicy_STATUS                                                | v1api20211101 |
-| ServersSecurityAlertPolicy_Spec                                                  | v1api20211101 |
-| ServersVirtualNetworkRule                                                        | v1api20211101 |
-| ServersVirtualNetworkRule_STATUS                                                 | v1api20211101 |
-| ServersVirtualNetworkRule_Spec                                                   | v1api20211101 |
-| ServersVulnerabilityAssessment                                                   | v1api20211101 |
-| ServersVulnerabilityAssessment_STATUS                                            | v1api20211101 |
-| ServersVulnerabilityAssessment_Spec                                              | v1api20211101 |
-| Servers_Administrator_Name_Spec                                                  | v1api20211101 |
-| Servers_AdvancedThreatProtectionSetting_Name_Spec                                | v1api20211101 |
-| Servers_AuditingSetting_Name_Spec                                                | v1api20211101 |
-| Servers_AzureADOnlyAuthentication_Name_Spec                                      | v1api20211101 |
-| Servers_ConnectionPolicy_Name_Spec                                               | v1api20211101 |
-| Servers_Databases_AdvancedThreatProtectionSetting_Name_Spec                      | v1api20211101 |
-| Servers_Databases_AuditingSetting_Name_Spec                                      | v1api20211101 |
-| Servers_Databases_BackupLongTermRetentionPolicy_Name_Spec                        | v1api20211101 |
-| Servers_Databases_BackupShortTermRetentionPolicy_Name_Spec                       | v1api20211101 |
-| Servers_Databases_SecurityAlertPolicy_Name_Spec                                  | v1api20211101 |
-| Servers_Databases_TransparentDataEncryption_Name_Spec                            | v1api20211101 |
-| Servers_Databases_VulnerabilityAssessment_Name_Spec                              | v1api20211101 |
-| Servers_SecurityAlertPolicy_Name_Spec                                            | v1api20211101 |
-| Servers_VulnerabilityAssessment_Name_Spec                                        | v1api20211101 |
-| Sku                                                                              | v1api20211101 |
-| Sku_STATUS                                                                       | v1api20211101 |
-| SystemData_CreatedByType_STATUS                                                  | v1api20211101 |
-| SystemData_LastModifiedByType_STATUS                                             | v1api20211101 |
-| SystemData_STATUS                                                                | v1api20211101 |
-| TransparentDataEncryptionProperties                                              | v1api20211101 |
-| TransparentDataEncryptionProperties_STATUS                                       | v1api20211101 |
-| TransparentDataEncryptionProperties_State                                        | v1api20211101 |
-| TransparentDataEncryptionProperties_State_STATUS                                 | v1api20211101 |
-| UserAssignedIdentityDetails                                                      | v1api20211101 |
-| UserIdentity_STATUS                                                              | v1api20211101 |
-| VirtualNetworkRuleProperties                                                     | v1api20211101 |
-| VirtualNetworkRuleProperties_STATUS                                              | v1api20211101 |
-| VirtualNetworkRuleProperties_State_STATUS                                        | v1api20211101 |
-| VulnerabilityAssessmentRecurringScansProperties                                  | v1api20211101 |
-| VulnerabilityAssessmentRecurringScansProperties_STATUS                           | v1api20211101 |
+| Type Definitions in package "sql"                                                       | v1api20211101 | v20211101 |
+|-----------------------------------------------------------------------------------------|---------------|-----------|
+| APIVersion                                                                              | v1api20211101 | v20211101 |
+| AdministratorProperties                                                                 | v1api20211101 |           |
+| AdministratorProperties_AdministratorType                                               | v1api20211101 |           |
+| AdministratorProperties_AdministratorType_STATUS                                        | v1api20211101 |           |
+| AdministratorProperties_STATUS                                                          | v1api20211101 |           |
+| AdvancedThreatProtectionProperties                                                      | v1api20211101 |           |
+| AdvancedThreatProtectionProperties_STATUS                                               | v1api20211101 |           |
+| AdvancedThreatProtectionProperties_State                                                | v1api20211101 |           |
+| AdvancedThreatProtectionProperties_State_STATUS                                         | v1api20211101 |           |
+| AzureADOnlyAuthProperties                                                               | v1api20211101 |           |
+| AzureADOnlyAuthProperties_STATUS                                                        | v1api20211101 |           |
+| BackupShortTermRetentionPolicyProperties                                                | v1api20211101 |           |
+| BackupShortTermRetentionPolicyProperties_DiffBackupIntervalInHours                      | v1api20211101 |           |
+| BackupShortTermRetentionPolicyProperties_DiffBackupIntervalInHours_STATUS               | v1api20211101 |           |
+| BackupShortTermRetentionPolicyProperties_STATUS                                         | v1api20211101 |           |
+| BaseLongTermRetentionPolicyProperties                                                   | v1api20211101 |           |
+| BaseLongTermRetentionPolicyProperties_STATUS                                            | v1api20211101 |           |
+| DatabaseBlobAuditingPolicyProperties                                                    | v1api20211101 |           |
+| DatabaseBlobAuditingPolicyProperties_STATUS                                             | v1api20211101 |           |
+| DatabaseBlobAuditingPolicyProperties_State                                              | v1api20211101 |           |
+| DatabaseBlobAuditingPolicyProperties_State_STATUS                                       | v1api20211101 |           |
+| DatabaseIdentity                                                                        | v1api20211101 |           |
+| DatabaseIdentity_STATUS                                                                 | v1api20211101 |           |
+| DatabaseIdentity_Type                                                                   | v1api20211101 |           |
+| DatabaseIdentity_Type_STATUS                                                            | v1api20211101 |           |
+| DatabaseProperties                                                                      | v1api20211101 |           |
+| DatabaseProperties_CatalogCollation                                                     | v1api20211101 |           |
+| DatabaseProperties_CatalogCollation_STATUS                                              | v1api20211101 |           |
+| DatabaseProperties_CreateMode                                                           | v1api20211101 |           |
+| DatabaseProperties_CreateMode_STATUS                                                    | v1api20211101 |           |
+| DatabaseProperties_CurrentBackupStorageRedundancy_STATUS                                | v1api20211101 |           |
+| DatabaseProperties_LicenseType                                                          | v1api20211101 |           |
+| DatabaseProperties_LicenseType_STATUS                                                   | v1api20211101 |           |
+| DatabaseProperties_ReadScale                                                            | v1api20211101 |           |
+| DatabaseProperties_ReadScale_STATUS                                                     | v1api20211101 |           |
+| DatabaseProperties_RequestedBackupStorageRedundancy                                     | v1api20211101 |           |
+| DatabaseProperties_RequestedBackupStorageRedundancy_STATUS                              | v1api20211101 |           |
+| DatabaseProperties_STATUS                                                               | v1api20211101 |           |
+| DatabaseProperties_SampleName                                                           | v1api20211101 |           |
+| DatabaseProperties_SampleName_STATUS                                                    | v1api20211101 |           |
+| DatabaseProperties_SecondaryType                                                        | v1api20211101 |           |
+| DatabaseProperties_SecondaryType_STATUS                                                 | v1api20211101 |           |
+| DatabaseProperties_Status_STATUS                                                        | v1api20211101 |           |
+| DatabaseSecurityAlertPoliciesSecurityAlertsPolicyProperties                             | v1api20211101 |           |
+| DatabaseSecurityAlertPoliciesSecurityAlertsPolicyProperties_STATUS                      | v1api20211101 |           |
+| DatabaseSecurityAlertPoliciesSecurityAlertsPolicyProperties_State                       | v1api20211101 |           |
+| DatabaseSecurityAlertPoliciesSecurityAlertsPolicyProperties_State_STATUS                | v1api20211101 |           |
+| DatabaseUserIdentity_STATUS                                                             | v1api20211101 |           |
+| DatabaseVulnerabilityAssessmentsDatabaseVulnerabilityAssessmentProperties               | v1api20211101 |           |
+| DatabaseVulnerabilityAssessmentsDatabaseVulnerabilityAssessmentProperties_STATUS        | v1api20211101 |           |
+| ElasticPoolPerDatabaseSettings                                                          | v1api20211101 |           |
+| ElasticPoolPerDatabaseSettings_STATUS                                                   | v1api20211101 |           |
+| ElasticPoolProperties                                                                   | v1api20211101 |           |
+| ElasticPoolProperties_LicenseType                                                       | v1api20211101 |           |
+| ElasticPoolProperties_LicenseType_STATUS                                                | v1api20211101 |           |
+| ElasticPoolProperties_STATUS                                                            | v1api20211101 |           |
+| ElasticPoolProperties_State_STATUS                                                      | v1api20211101 |           |
+| FailoverGroupProperties                                                                 | v1api20211101 |           |
+| FailoverGroupProperties_ReplicationRole_STATUS                                          | v1api20211101 |           |
+| FailoverGroupProperties_STATUS                                                          | v1api20211101 |           |
+| FailoverGroupReadOnlyEndpoint                                                           | v1api20211101 |           |
+| FailoverGroupReadOnlyEndpoint_FailoverPolicy                                            | v1api20211101 |           |
+| FailoverGroupReadOnlyEndpoint_FailoverPolicy_STATUS                                     | v1api20211101 |           |
+| FailoverGroupReadOnlyEndpoint_STATUS                                                    | v1api20211101 |           |
+| FailoverGroupReadWriteEndpoint                                                          | v1api20211101 |           |
+| FailoverGroupReadWriteEndpoint_FailoverPolicy                                           | v1api20211101 |           |
+| FailoverGroupReadWriteEndpoint_FailoverPolicy_STATUS                                    | v1api20211101 |           |
+| FailoverGroupReadWriteEndpoint_STATUS                                                   | v1api20211101 |           |
+| IPv6ServerFirewallRuleProperties                                                        | v1api20211101 |           |
+| IPv6ServerFirewallRuleProperties_STATUS                                                 | v1api20211101 |           |
+| ManagedDatabaseProperties                                                               |               | v20211101 |
+| ManagedDatabaseProperties_CatalogCollation                                              |               | v20211101 |
+| ManagedDatabaseProperties_CatalogCollation_STATUS                                       |               | v20211101 |
+| ManagedDatabaseProperties_CreateMode                                                    |               | v20211101 |
+| ManagedDatabaseProperties_CreateMode_STATUS                                             |               | v20211101 |
+| ManagedDatabaseProperties_STATUS                                                        |               | v20211101 |
+| ManagedDatabaseProperties_Status_STATUS                                                 |               | v20211101 |
+| ManagedDatabaseVulnerabilityAssessmentsDatabaseVulnerabilityAssessmentProperties        |               | v20211101 |
+| ManagedDatabaseVulnerabilityAssessmentsDatabaseVulnerabilityAssessmentProperties_STATUS |               | v20211101 |
+| ManagedInstance                                                                         |               | v20211101 |
+| ManagedInstanceAdministratorProperties                                                  |               | v20211101 |
+| ManagedInstanceAdministratorProperties_AdministratorType                                |               | v20211101 |
+| ManagedInstanceAdministratorProperties_AdministratorType_STATUS                         |               | v20211101 |
+| ManagedInstanceAdministratorProperties_STATUS                                           |               | v20211101 |
+| ManagedInstanceAzureADOnlyAuthProperties                                                |               | v20211101 |
+| ManagedInstanceAzureADOnlyAuthProperties_STATUS                                         |               | v20211101 |
+| ManagedInstanceExternalAdministrator                                                    |               | v20211101 |
+| ManagedInstanceExternalAdministrator_AdministratorType                                  |               | v20211101 |
+| ManagedInstanceExternalAdministrator_AdministratorType_STATUS                           |               | v20211101 |
+| ManagedInstanceExternalAdministrator_PrincipalType                                      |               | v20211101 |
+| ManagedInstanceExternalAdministrator_PrincipalType_STATUS                               |               | v20211101 |
+| ManagedInstanceExternalAdministrator_STATUS                                             |               | v20211101 |
+| ManagedInstancePecProperty_STATUS                                                       |               | v20211101 |
+| ManagedInstancePrivateEndpointConnectionProperties_STATUS                               |               | v20211101 |
+| ManagedInstancePrivateEndpointProperty_STATUS                                           |               | v20211101 |
+| ManagedInstancePrivateLinkServiceConnectionStateProperty_STATUS                         |               | v20211101 |
+| ManagedInstanceProperties                                                               |               | v20211101 |
+| ManagedInstanceProperties_CurrentBackupStorageRedundancy_STATUS                         |               | v20211101 |
+| ManagedInstanceProperties_LicenseType                                                   |               | v20211101 |
+| ManagedInstanceProperties_LicenseType_STATUS                                            |               | v20211101 |
+| ManagedInstanceProperties_ManagedInstanceCreateMode                                     |               | v20211101 |
+| ManagedInstanceProperties_ManagedInstanceCreateMode_STATUS                              |               | v20211101 |
+| ManagedInstanceProperties_ProvisioningState_STATUS                                      |               | v20211101 |
+| ManagedInstanceProperties_ProxyOverride                                                 |               | v20211101 |
+| ManagedInstanceProperties_ProxyOverride_STATUS                                          |               | v20211101 |
+| ManagedInstanceProperties_RequestedBackupStorageRedundancy                              |               | v20211101 |
+| ManagedInstanceProperties_RequestedBackupStorageRedundancy_STATUS                       |               | v20211101 |
+| ManagedInstanceProperties_STATUS                                                        |               | v20211101 |
+| ManagedInstanceVulnerabilityAssessmentProperties                                        |               | v20211101 |
+| ManagedInstanceVulnerabilityAssessmentProperties_STATUS                                 |               | v20211101 |
+| ManagedInstance_STATUS                                                                  |               | v20211101 |
+| ManagedInstance_Spec                                                                    |               | v20211101 |
+| ManagedInstancesAdministrator                                                           |               | v20211101 |
+| ManagedInstancesAdministrator_STATUS                                                    |               | v20211101 |
+| ManagedInstancesAdministrator_Spec                                                      |               | v20211101 |
+| ManagedInstancesAzureADOnlyAuthentication                                               |               | v20211101 |
+| ManagedInstancesAzureADOnlyAuthentication_STATUS                                        |               | v20211101 |
+| ManagedInstancesAzureADOnlyAuthentication_Spec                                          |               | v20211101 |
+| ManagedInstancesDatabase                                                                |               | v20211101 |
+| ManagedInstancesDatabase_STATUS                                                         |               | v20211101 |
+| ManagedInstancesDatabase_Spec                                                           |               | v20211101 |
+| ManagedInstancesDatabasesSecurityAlertPolicy                                            |               | v20211101 |
+| ManagedInstancesDatabasesSecurityAlertPolicy_STATUS                                     |               | v20211101 |
+| ManagedInstancesDatabasesSecurityAlertPolicy_Spec                                       |               | v20211101 |
+| ManagedInstancesDatabasesTransparentDataEncryption                                      |               | v20211101 |
+| ManagedInstancesDatabasesTransparentDataEncryption_STATUS                               |               | v20211101 |
+| ManagedInstancesDatabasesTransparentDataEncryption_Spec                                 |               | v20211101 |
+| ManagedInstancesDatabasesVulnerabilityAssessment                                        |               | v20211101 |
+| ManagedInstancesDatabasesVulnerabilityAssessment_STATUS                                 |               | v20211101 |
+| ManagedInstancesDatabasesVulnerabilityAssessment_Spec                                   |               | v20211101 |
+| ManagedInstancesVulnerabilityAssessment                                                 |               | v20211101 |
+| ManagedInstancesVulnerabilityAssessment_STATUS                                          |               | v20211101 |
+| ManagedInstancesVulnerabilityAssessment_Spec                                            |               | v20211101 |
+| ManagedInstances_Administrator_Name_Spec                                                |               | v20211101 |
+| ManagedInstances_AzureADOnlyAuthentication_Name_Spec                                    |               | v20211101 |
+| ManagedInstances_Databases_SecurityAlertPolicy_Name_Spec                                |               | v20211101 |
+| ManagedInstances_Databases_TransparentDataEncryption_Name_Spec                          |               | v20211101 |
+| ManagedInstances_Databases_VulnerabilityAssessment_Name_Spec                            |               | v20211101 |
+| ManagedInstances_VulnerabilityAssessment_Name_Spec                                      |               | v20211101 |
+| ManagedTransparentDataEncryptionProperties                                              |               | v20211101 |
+| ManagedTransparentDataEncryptionProperties_STATUS                                       |               | v20211101 |
+| ManagedTransparentDataEncryptionProperties_State                                        |               | v20211101 |
+| ManagedTransparentDataEncryptionProperties_State_STATUS                                 |               | v20211101 |
+| OutboundFirewallRuleProperties_STATUS                                                   | v1api20211101 |           |
+| PartnerInfo                                                                             | v1api20211101 |           |
+| PartnerInfo_ReplicationRole_STATUS                                                      | v1api20211101 |           |
+| PartnerInfo_STATUS                                                                      | v1api20211101 |           |
+| PrivateEndpointConnectionProperties_ProvisioningState_STATUS                            | v1api20211101 |           |
+| PrivateEndpointConnectionProperties_STATUS                                              | v1api20211101 |           |
+| PrivateEndpointProperty_STATUS                                                          | v1api20211101 |           |
+| PrivateLinkServiceConnectionStateProperty_ActionsRequired_STATUS                        | v1api20211101 |           |
+| PrivateLinkServiceConnectionStateProperty_STATUS                                        | v1api20211101 |           |
+| PrivateLinkServiceConnectionStateProperty_Status_STATUS                                 | v1api20211101 |           |
+| ResourceIdentity                                                                        | v1api20211101 | v20211101 |
+| ResourceIdentity_STATUS                                                                 | v1api20211101 | v20211101 |
+| ResourceIdentity_Type                                                                   | v1api20211101 | v20211101 |
+| ResourceIdentity_Type_STATUS                                                            | v1api20211101 | v20211101 |
+| SecurityAlertPolicyProperties                                                           |               | v20211101 |
+| SecurityAlertPolicyProperties_STATUS                                                    |               | v20211101 |
+| SecurityAlertPolicyProperties_State                                                     |               | v20211101 |
+| SecurityAlertPolicyProperties_State_STATUS                                              |               | v20211101 |
+| Server                                                                                  | v1api20211101 |           |
+| ServerBlobAuditingPolicyProperties                                                      | v1api20211101 |           |
+| ServerBlobAuditingPolicyProperties_STATUS                                               | v1api20211101 |           |
+| ServerBlobAuditingPolicyProperties_State                                                | v1api20211101 |           |
+| ServerBlobAuditingPolicyProperties_State_STATUS                                         | v1api20211101 |           |
+| ServerConnectionPolicyProperties                                                        | v1api20211101 |           |
+| ServerConnectionPolicyProperties_ConnectionType                                         | v1api20211101 |           |
+| ServerConnectionPolicyProperties_ConnectionType_STATUS                                  | v1api20211101 |           |
+| ServerConnectionPolicyProperties_STATUS                                                 | v1api20211101 |           |
+| ServerExternalAdministrator                                                             | v1api20211101 |           |
+| ServerExternalAdministrator_AdministratorType                                           | v1api20211101 |           |
+| ServerExternalAdministrator_AdministratorType_STATUS                                    | v1api20211101 |           |
+| ServerExternalAdministrator_PrincipalType                                               | v1api20211101 |           |
+| ServerExternalAdministrator_PrincipalType_STATUS                                        | v1api20211101 |           |
+| ServerExternalAdministrator_STATUS                                                      | v1api20211101 |           |
+| ServerFirewallRuleProperties                                                            | v1api20211101 |           |
+| ServerFirewallRuleProperties_STATUS                                                     | v1api20211101 |           |
+| ServerPrivateEndpointConnection_STATUS                                                  | v1api20211101 |           |
+| ServerProperties                                                                        | v1api20211101 |           |
+| ServerProperties_PublicNetworkAccess                                                    | v1api20211101 |           |
+| ServerProperties_PublicNetworkAccess_STATUS                                             | v1api20211101 |           |
+| ServerProperties_RestrictOutboundNetworkAccess                                          | v1api20211101 |           |
+| ServerProperties_RestrictOutboundNetworkAccess_STATUS                                   | v1api20211101 |           |
+| ServerProperties_STATUS                                                                 | v1api20211101 |           |
+| ServerProperties_WorkspaceFeature_STATUS                                                | v1api20211101 |           |
+| ServerSecurityAlertPoliciesSecurityAlertsPolicyProperties                               | v1api20211101 |           |
+| ServerSecurityAlertPoliciesSecurityAlertsPolicyProperties_STATUS                        | v1api20211101 |           |
+| ServerSecurityAlertPoliciesSecurityAlertsPolicyProperties_State                         | v1api20211101 |           |
+| ServerSecurityAlertPoliciesSecurityAlertsPolicyProperties_State_STATUS                  | v1api20211101 |           |
+| ServerVulnerabilityAssessmentProperties                                                 | v1api20211101 |           |
+| ServerVulnerabilityAssessmentProperties_STATUS                                          | v1api20211101 |           |
+| Server_STATUS                                                                           | v1api20211101 |           |
+| Server_Spec                                                                             | v1api20211101 |           |
+| ServersAdministrator                                                                    | v1api20211101 |           |
+| ServersAdministrator_STATUS                                                             | v1api20211101 |           |
+| ServersAdministrator_Spec                                                               | v1api20211101 |           |
+| ServersAdvancedThreatProtectionSetting                                                  | v1api20211101 |           |
+| ServersAdvancedThreatProtectionSetting_STATUS                                           | v1api20211101 |           |
+| ServersAdvancedThreatProtectionSetting_Spec                                             | v1api20211101 |           |
+| ServersAuditingSetting                                                                  | v1api20211101 |           |
+| ServersAuditingSetting_STATUS                                                           | v1api20211101 |           |
+| ServersAuditingSetting_Spec                                                             | v1api20211101 |           |
+| ServersAzureADOnlyAuthentication                                                        | v1api20211101 |           |
+| ServersAzureADOnlyAuthentication_STATUS                                                 | v1api20211101 |           |
+| ServersAzureADOnlyAuthentication_Spec                                                   | v1api20211101 |           |
+| ServersConnectionPolicy                                                                 | v1api20211101 |           |
+| ServersConnectionPolicy_STATUS                                                          | v1api20211101 |           |
+| ServersConnectionPolicy_Spec                                                            | v1api20211101 |           |
+| ServersDatabase                                                                         | v1api20211101 |           |
+| ServersDatabase_STATUS                                                                  | v1api20211101 |           |
+| ServersDatabase_Spec                                                                    | v1api20211101 |           |
+| ServersDatabasesAdvancedThreatProtectionSetting                                         | v1api20211101 |           |
+| ServersDatabasesAdvancedThreatProtectionSetting_STATUS                                  | v1api20211101 |           |
+| ServersDatabasesAdvancedThreatProtectionSetting_Spec                                    | v1api20211101 |           |
+| ServersDatabasesAuditingSetting                                                         | v1api20211101 |           |
+| ServersDatabasesAuditingSetting_STATUS                                                  | v1api20211101 |           |
+| ServersDatabasesAuditingSetting_Spec                                                    | v1api20211101 |           |
+| ServersDatabasesBackupLongTermRetentionPolicy                                           | v1api20211101 |           |
+| ServersDatabasesBackupLongTermRetentionPolicy_STATUS                                    | v1api20211101 |           |
+| ServersDatabasesBackupLongTermRetentionPolicy_Spec                                      | v1api20211101 |           |
+| ServersDatabasesBackupShortTermRetentionPolicy                                          | v1api20211101 |           |
+| ServersDatabasesBackupShortTermRetentionPolicy_STATUS                                   | v1api20211101 |           |
+| ServersDatabasesBackupShortTermRetentionPolicy_Spec                                     | v1api20211101 |           |
+| ServersDatabasesSecurityAlertPolicy                                                     | v1api20211101 |           |
+| ServersDatabasesSecurityAlertPolicy_STATUS                                              | v1api20211101 |           |
+| ServersDatabasesSecurityAlertPolicy_Spec                                                | v1api20211101 |           |
+| ServersDatabasesTransparentDataEncryption                                               | v1api20211101 |           |
+| ServersDatabasesTransparentDataEncryption_STATUS                                        | v1api20211101 |           |
+| ServersDatabasesTransparentDataEncryption_Spec                                          | v1api20211101 |           |
+| ServersDatabasesVulnerabilityAssessment                                                 | v1api20211101 |           |
+| ServersDatabasesVulnerabilityAssessment_STATUS                                          | v1api20211101 |           |
+| ServersDatabasesVulnerabilityAssessment_Spec                                            | v1api20211101 |           |
+| ServersElasticPool                                                                      | v1api20211101 |           |
+| ServersElasticPool_STATUS                                                               | v1api20211101 |           |
+| ServersElasticPool_Spec                                                                 | v1api20211101 |           |
+| ServersFailoverGroup                                                                    | v1api20211101 |           |
+| ServersFailoverGroup_STATUS                                                             | v1api20211101 |           |
+| ServersFailoverGroup_Spec                                                               | v1api20211101 |           |
+| ServersFirewallRule                                                                     | v1api20211101 |           |
+| ServersFirewallRule_STATUS                                                              | v1api20211101 |           |
+| ServersFirewallRule_Spec                                                                | v1api20211101 |           |
+| ServersIPV6FirewallRule                                                                 | v1api20211101 |           |
+| ServersIPV6FirewallRule_STATUS                                                          | v1api20211101 |           |
+| ServersIPV6FirewallRule_Spec                                                            | v1api20211101 |           |
+| ServersOutboundFirewallRule                                                             | v1api20211101 |           |
+| ServersOutboundFirewallRule_STATUS                                                      | v1api20211101 |           |
+| ServersOutboundFirewallRule_Spec                                                        | v1api20211101 |           |
+| ServersSecurityAlertPolicy                                                              | v1api20211101 |           |
+| ServersSecurityAlertPolicy_STATUS                                                       | v1api20211101 |           |
+| ServersSecurityAlertPolicy_Spec                                                         | v1api20211101 |           |
+| ServersVirtualNetworkRule                                                               | v1api20211101 |           |
+| ServersVirtualNetworkRule_STATUS                                                        | v1api20211101 |           |
+| ServersVirtualNetworkRule_Spec                                                          | v1api20211101 |           |
+| ServersVulnerabilityAssessment                                                          | v1api20211101 |           |
+| ServersVulnerabilityAssessment_STATUS                                                   | v1api20211101 |           |
+| ServersVulnerabilityAssessment_Spec                                                     | v1api20211101 |           |
+| Servers_Administrator_Name_Spec                                                         | v1api20211101 |           |
+| Servers_AdvancedThreatProtectionSetting_Name_Spec                                       | v1api20211101 |           |
+| Servers_AuditingSetting_Name_Spec                                                       | v1api20211101 |           |
+| Servers_AzureADOnlyAuthentication_Name_Spec                                             | v1api20211101 |           |
+| Servers_ConnectionPolicy_Name_Spec                                                      | v1api20211101 |           |
+| Servers_Databases_AdvancedThreatProtectionSetting_Name_Spec                             | v1api20211101 |           |
+| Servers_Databases_AuditingSetting_Name_Spec                                             | v1api20211101 |           |
+| Servers_Databases_BackupLongTermRetentionPolicy_Name_Spec                               | v1api20211101 |           |
+| Servers_Databases_BackupShortTermRetentionPolicy_Name_Spec                              | v1api20211101 |           |
+| Servers_Databases_SecurityAlertPolicy_Name_Spec                                         | v1api20211101 |           |
+| Servers_Databases_TransparentDataEncryption_Name_Spec                                   | v1api20211101 |           |
+| Servers_Databases_VulnerabilityAssessment_Name_Spec                                     | v1api20211101 |           |
+| Servers_SecurityAlertPolicy_Name_Spec                                                   | v1api20211101 |           |
+| Servers_VulnerabilityAssessment_Name_Spec                                               | v1api20211101 |           |
+| ServicePrincipal                                                                        |               | v20211101 |
+| ServicePrincipal_STATUS                                                                 |               | v20211101 |
+| ServicePrincipal_Type                                                                   |               | v20211101 |
+| ServicePrincipal_Type_STATUS                                                            |               | v20211101 |
+| Sku                                                                                     | v1api20211101 | v20211101 |
+| Sku_STATUS                                                                              | v1api20211101 | v20211101 |
+| SystemData_CreatedByType_STATUS                                                         | v1api20211101 |           |
+| SystemData_LastModifiedByType_STATUS                                                    | v1api20211101 |           |
+| SystemData_STATUS                                                                       | v1api20211101 |           |
+| TransparentDataEncryptionProperties                                                     | v1api20211101 |           |
+| TransparentDataEncryptionProperties_STATUS                                              | v1api20211101 |           |
+| TransparentDataEncryptionProperties_State                                               | v1api20211101 |           |
+| TransparentDataEncryptionProperties_State_STATUS                                        | v1api20211101 |           |
+| UserAssignedIdentityDetails                                                             | v1api20211101 | v20211101 |
+| UserIdentity_STATUS                                                                     | v1api20211101 | v20211101 |
+| VirtualNetworkRuleProperties                                                            | v1api20211101 |           |
+| VirtualNetworkRuleProperties_STATUS                                                     | v1api20211101 |           |
+| VirtualNetworkRuleProperties_State_STATUS                                               | v1api20211101 |           |
+| VulnerabilityAssessmentRecurringScansProperties                                         | v1api20211101 | v20211101 |
+| VulnerabilityAssessmentRecurringScansProperties_STATUS                                  | v1api20211101 | v20211101 |

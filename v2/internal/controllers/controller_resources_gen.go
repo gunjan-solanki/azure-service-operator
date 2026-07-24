@@ -408,9 +408,12 @@ import (
 	signalrservice_v20240301s "github.com/Azure/azure-service-operator/v2/api/signalrservice/v1api20240301/storage"
 	signalrservice_v20240301w "github.com/Azure/azure-service-operator/v2/api/signalrservice/v1api20240301/webhook"
 	sql_customizations "github.com/Azure/azure-service-operator/v2/api/sql/customizations"
-	sql_v20211101 "github.com/Azure/azure-service-operator/v2/api/sql/v1api20211101"
-	sql_v20211101s "github.com/Azure/azure-service-operator/v2/api/sql/v1api20211101/storage"
-	sql_v20211101w "github.com/Azure/azure-service-operator/v2/api/sql/v1api20211101/webhook"
+	sql_v1api20211101 "github.com/Azure/azure-service-operator/v2/api/sql/v1api20211101"
+	sql_v1api20211101s "github.com/Azure/azure-service-operator/v2/api/sql/v1api20211101/storage"
+	sql_v1api20211101w "github.com/Azure/azure-service-operator/v2/api/sql/v1api20211101/webhook"
+	sql_v20211101 "github.com/Azure/azure-service-operator/v2/api/sql/v20211101"
+	sql_v20211101s "github.com/Azure/azure-service-operator/v2/api/sql/v20211101/storage"
+	sql_v20211101w "github.com/Azure/azure-service-operator/v2/api/sql/v20211101/webhook"
 	storage_customizations "github.com/Azure/azure-service-operator/v2/api/storage/customizations"
 	storage_v1api20210401 "github.com/Azure/azure-service-operator/v2/api/storage/v1api20210401"
 	storage_v1api20210401s "github.com/Azure/azure-service-operator/v2/api/storage/v1api20210401/storage"
@@ -2565,7 +2568,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301s.Replica)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301s.SignalR)})
 	result = append(result, &registration.StorageType{
-		Obj: new(sql_v20211101s.Server),
+		Obj: new(sql_v1api20211101s.Server),
 		Indexes: []registration.Index{
 			{
 				Key:  ".spec.administratorLoginPassword",
@@ -2579,12 +2582,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 					[]string{
 						".spec.administratorLoginPassword",
 					},
-					&sql_v20211101s.ServerList{}),
+					&sql_v1api20211101s.ServerList{}),
 			},
 		},
 	})
 	result = append(result, &registration.StorageType{
-		Obj: new(sql_v20211101s.ServersAdministrator),
+		Obj: new(sql_v1api20211101s.ServersAdministrator),
 		Indexes: []registration.Index{
 			{
 				Key:  ".spec.sidFromConfig",
@@ -2603,13 +2606,13 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.sidFromConfig",
 						".spec.tenantIdFromConfig",
 					},
-					&sql_v20211101s.ServersAdministratorList{}),
+					&sql_v1api20211101s.ServersAdministratorList{}),
 			},
 		},
 	})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersAdvancedThreatProtectionSetting)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersAdvancedThreatProtectionSetting)})
 	result = append(result, &registration.StorageType{
-		Obj: new(sql_v20211101s.ServersAuditingSetting),
+		Obj: new(sql_v1api20211101s.ServersAuditingSetting),
 		Indexes: []registration.Index{
 			{
 				Key:  ".spec.storageAccountAccessKey",
@@ -2623,16 +2626,16 @@ func getKnownStorageTypes() []*registration.StorageType {
 					[]string{
 						".spec.storageAccountAccessKey",
 					},
-					&sql_v20211101s.ServersAuditingSettingList{}),
+					&sql_v1api20211101s.ServersAuditingSettingList{}),
 			},
 		},
 	})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersAzureADOnlyAuthentication)})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersConnectionPolicy)})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersDatabase)})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersDatabasesAdvancedThreatProtectionSetting)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersAzureADOnlyAuthentication)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersConnectionPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersDatabase)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersDatabasesAdvancedThreatProtectionSetting)})
 	result = append(result, &registration.StorageType{
-		Obj: new(sql_v20211101s.ServersDatabasesAuditingSetting),
+		Obj: new(sql_v1api20211101s.ServersDatabasesAuditingSetting),
 		Indexes: []registration.Index{
 			{
 				Key:  ".spec.storageAccountAccessKey",
@@ -2646,14 +2649,14 @@ func getKnownStorageTypes() []*registration.StorageType {
 					[]string{
 						".spec.storageAccountAccessKey",
 					},
-					&sql_v20211101s.ServersDatabasesAuditingSettingList{}),
+					&sql_v1api20211101s.ServersDatabasesAuditingSettingList{}),
 			},
 		},
 	})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersDatabasesBackupLongTermRetentionPolicy)})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersDatabasesBackupShortTermRetentionPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersDatabasesBackupLongTermRetentionPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersDatabasesBackupShortTermRetentionPolicy)})
 	result = append(result, &registration.StorageType{
-		Obj: new(sql_v20211101s.ServersDatabasesSecurityAlertPolicy),
+		Obj: new(sql_v1api20211101s.ServersDatabasesSecurityAlertPolicy),
 		Indexes: []registration.Index{
 			{
 				Key:  ".spec.storageAccountAccessKey",
@@ -2667,13 +2670,13 @@ func getKnownStorageTypes() []*registration.StorageType {
 					[]string{
 						".spec.storageAccountAccessKey",
 					},
-					&sql_v20211101s.ServersDatabasesSecurityAlertPolicyList{}),
+					&sql_v1api20211101s.ServersDatabasesSecurityAlertPolicyList{}),
 			},
 		},
 	})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersDatabasesTransparentDataEncryption)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersDatabasesTransparentDataEncryption)})
 	result = append(result, &registration.StorageType{
-		Obj: new(sql_v20211101s.ServersDatabasesVulnerabilityAssessment),
+		Obj: new(sql_v1api20211101s.ServersDatabasesVulnerabilityAssessment),
 		Indexes: []registration.Index{
 			{
 				Key:  ".spec.storageAccountAccessKey",
@@ -2696,7 +2699,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.storageAccountAccessKey",
 						".spec.storageContainerSasKey",
 					},
-					&sql_v20211101s.ServersDatabasesVulnerabilityAssessmentList{}),
+					&sql_v1api20211101s.ServersDatabasesVulnerabilityAssessmentList{}),
 			},
 			{
 				Type: &v1.ConfigMap{},
@@ -2704,17 +2707,17 @@ func getKnownStorageTypes() []*registration.StorageType {
 					[]string{
 						".spec.storageContainerPathFromConfig",
 					},
-					&sql_v20211101s.ServersDatabasesVulnerabilityAssessmentList{}),
+					&sql_v1api20211101s.ServersDatabasesVulnerabilityAssessmentList{}),
 			},
 		},
 	})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersElasticPool)})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersFailoverGroup)})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersFirewallRule)})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersIPV6FirewallRule)})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersOutboundFirewallRule)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersElasticPool)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersFailoverGroup)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersFirewallRule)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersIPV6FirewallRule)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersOutboundFirewallRule)})
 	result = append(result, &registration.StorageType{
-		Obj: new(sql_v20211101s.ServersSecurityAlertPolicy),
+		Obj: new(sql_v1api20211101s.ServersSecurityAlertPolicy),
 		Indexes: []registration.Index{
 			{
 				Key:  ".spec.storageAccountAccessKey",
@@ -2728,13 +2731,13 @@ func getKnownStorageTypes() []*registration.StorageType {
 					[]string{
 						".spec.storageAccountAccessKey",
 					},
-					&sql_v20211101s.ServersSecurityAlertPolicyList{}),
+					&sql_v1api20211101s.ServersSecurityAlertPolicyList{}),
 			},
 		},
 	})
-	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ServersVirtualNetworkRule)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v1api20211101s.ServersVirtualNetworkRule)})
 	result = append(result, &registration.StorageType{
-		Obj: new(sql_v20211101s.ServersVulnerabilityAssessment),
+		Obj: new(sql_v1api20211101s.ServersVulnerabilityAssessment),
 		Indexes: []registration.Index{
 			{
 				Key:  ".spec.storageAccountAccessKey",
@@ -2757,7 +2760,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.storageAccountAccessKey",
 						".spec.storageContainerSasKey",
 					},
-					&sql_v20211101s.ServersVulnerabilityAssessmentList{}),
+					&sql_v1api20211101s.ServersVulnerabilityAssessmentList{}),
 			},
 			{
 				Type: &v1.ConfigMap{},
@@ -2765,7 +2768,116 @@ func getKnownStorageTypes() []*registration.StorageType {
 					[]string{
 						".spec.storageContainerPathFromConfig",
 					},
-					&sql_v20211101s.ServersVulnerabilityAssessmentList{}),
+					&sql_v1api20211101s.ServersVulnerabilityAssessmentList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(sql_v20211101s.ManagedInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.administratorLoginPassword",
+				Func: indexSqlManagedInstanceAdministratorLoginPassword,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.administratorLoginPassword",
+					},
+					&sql_v20211101s.ManagedInstanceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(sql_v20211101s.ManagedInstancesAdministrator),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.sidFromConfig",
+				Func: indexSqlManagedInstancesAdministratorSidFromConfig,
+			},
+			{
+				Key:  ".spec.tenantIdFromConfig",
+				Func: indexSqlManagedInstancesAdministratorTenantIdFromConfig,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.ConfigMap{},
+				MakeEventHandler: watchConfigMapsFactory(
+					[]string{
+						".spec.sidFromConfig",
+						".spec.tenantIdFromConfig",
+					},
+					&sql_v20211101s.ManagedInstancesAdministratorList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ManagedInstancesAzureADOnlyAuthentication)})
+	result = append(result, &registration.StorageType{
+		Obj: new(sql_v20211101s.ManagedInstancesDatabase),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.storageContainerSasToken",
+				Func: indexSqlManagedInstancesDatabaseStorageContainerSasToken,
+			},
+			{
+				Key:  ".spec.storageContainerUriFromConfig",
+				Func: indexSqlManagedInstancesDatabaseStorageContainerUriFromConfig,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.storageContainerSasToken",
+					},
+					&sql_v20211101s.ManagedInstancesDatabaseList{}),
+			},
+			{
+				Type: &v1.ConfigMap{},
+				MakeEventHandler: watchConfigMapsFactory(
+					[]string{
+						".spec.storageContainerUriFromConfig",
+					},
+					&sql_v20211101s.ManagedInstancesDatabaseList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ManagedInstancesDatabasesSecurityAlertPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ManagedInstancesDatabasesTransparentDataEncryption)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20211101s.ManagedInstancesDatabasesVulnerabilityAssessment)})
+	result = append(result, &registration.StorageType{
+		Obj: new(sql_v20211101s.ManagedInstancesVulnerabilityAssessment),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.storageContainerPathFromConfig",
+				Func: indexSqlManagedInstancesVulnerabilityAssessmentStorageContainerPathFromConfig,
+			},
+			{
+				Key:  ".spec.storageContainerSasKey",
+				Func: indexSqlManagedInstancesVulnerabilityAssessmentStorageContainerSasKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.storageContainerSasKey",
+					},
+					&sql_v20211101s.ManagedInstancesVulnerabilityAssessmentList{}),
+			},
+			{
+				Type: &v1.ConfigMap{},
+				MakeEventHandler: watchConfigMapsFactory(
+					[]string{
+						".spec.storageContainerPathFromConfig",
+					},
+					&sql_v20211101s.ManagedInstancesVulnerabilityAssessmentList{}),
 			},
 		},
 	})
@@ -5829,139 +5941,191 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(
 		result,
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.Server),
-			Defaulter: &sql_v20211101w.Server{},
-			Validator: &sql_v20211101w.Server{},
+			Obj:       new(sql_v1api20211101.Server),
+			Defaulter: &sql_v1api20211101w.Server{},
+			Validator: &sql_v1api20211101w.Server{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersAdministrator),
-			Defaulter: &sql_v20211101w.ServersAdministrator{},
-			Validator: &sql_v20211101w.ServersAdministrator{},
+			Obj:       new(sql_v1api20211101.ServersAdministrator),
+			Defaulter: &sql_v1api20211101w.ServersAdministrator{},
+			Validator: &sql_v1api20211101w.ServersAdministrator{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersAdvancedThreatProtectionSetting),
-			Defaulter: &sql_v20211101w.ServersAdvancedThreatProtectionSetting{},
-			Validator: &sql_v20211101w.ServersAdvancedThreatProtectionSetting{},
+			Obj:       new(sql_v1api20211101.ServersAdvancedThreatProtectionSetting),
+			Defaulter: &sql_v1api20211101w.ServersAdvancedThreatProtectionSetting{},
+			Validator: &sql_v1api20211101w.ServersAdvancedThreatProtectionSetting{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersAuditingSetting),
-			Defaulter: &sql_v20211101w.ServersAuditingSetting{},
-			Validator: &sql_v20211101w.ServersAuditingSetting{},
+			Obj:       new(sql_v1api20211101.ServersAuditingSetting),
+			Defaulter: &sql_v1api20211101w.ServersAuditingSetting{},
+			Validator: &sql_v1api20211101w.ServersAuditingSetting{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersAzureADOnlyAuthentication),
-			Defaulter: &sql_v20211101w.ServersAzureADOnlyAuthentication{},
-			Validator: &sql_v20211101w.ServersAzureADOnlyAuthentication{},
+			Obj:       new(sql_v1api20211101.ServersAzureADOnlyAuthentication),
+			Defaulter: &sql_v1api20211101w.ServersAzureADOnlyAuthentication{},
+			Validator: &sql_v1api20211101w.ServersAzureADOnlyAuthentication{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersConnectionPolicy),
-			Defaulter: &sql_v20211101w.ServersConnectionPolicy{},
-			Validator: &sql_v20211101w.ServersConnectionPolicy{},
+			Obj:       new(sql_v1api20211101.ServersConnectionPolicy),
+			Defaulter: &sql_v1api20211101w.ServersConnectionPolicy{},
+			Validator: &sql_v1api20211101w.ServersConnectionPolicy{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersDatabase),
-			Defaulter: &sql_v20211101w.ServersDatabase{},
-			Validator: &sql_v20211101w.ServersDatabase{},
+			Obj:       new(sql_v1api20211101.ServersDatabase),
+			Defaulter: &sql_v1api20211101w.ServersDatabase{},
+			Validator: &sql_v1api20211101w.ServersDatabase{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersDatabasesAdvancedThreatProtectionSetting),
-			Defaulter: &sql_v20211101w.ServersDatabasesAdvancedThreatProtectionSetting{},
-			Validator: &sql_v20211101w.ServersDatabasesAdvancedThreatProtectionSetting{},
+			Obj:       new(sql_v1api20211101.ServersDatabasesAdvancedThreatProtectionSetting),
+			Defaulter: &sql_v1api20211101w.ServersDatabasesAdvancedThreatProtectionSetting{},
+			Validator: &sql_v1api20211101w.ServersDatabasesAdvancedThreatProtectionSetting{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersDatabasesAuditingSetting),
-			Defaulter: &sql_v20211101w.ServersDatabasesAuditingSetting{},
-			Validator: &sql_v20211101w.ServersDatabasesAuditingSetting{},
+			Obj:       new(sql_v1api20211101.ServersDatabasesAuditingSetting),
+			Defaulter: &sql_v1api20211101w.ServersDatabasesAuditingSetting{},
+			Validator: &sql_v1api20211101w.ServersDatabasesAuditingSetting{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersDatabasesBackupLongTermRetentionPolicy),
-			Defaulter: &sql_v20211101w.ServersDatabasesBackupLongTermRetentionPolicy{},
-			Validator: &sql_v20211101w.ServersDatabasesBackupLongTermRetentionPolicy{},
+			Obj:       new(sql_v1api20211101.ServersDatabasesBackupLongTermRetentionPolicy),
+			Defaulter: &sql_v1api20211101w.ServersDatabasesBackupLongTermRetentionPolicy{},
+			Validator: &sql_v1api20211101w.ServersDatabasesBackupLongTermRetentionPolicy{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersDatabasesBackupShortTermRetentionPolicy),
-			Defaulter: &sql_v20211101w.ServersDatabasesBackupShortTermRetentionPolicy{},
-			Validator: &sql_v20211101w.ServersDatabasesBackupShortTermRetentionPolicy{},
+			Obj:       new(sql_v1api20211101.ServersDatabasesBackupShortTermRetentionPolicy),
+			Defaulter: &sql_v1api20211101w.ServersDatabasesBackupShortTermRetentionPolicy{},
+			Validator: &sql_v1api20211101w.ServersDatabasesBackupShortTermRetentionPolicy{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersDatabasesSecurityAlertPolicy),
-			Defaulter: &sql_v20211101w.ServersDatabasesSecurityAlertPolicy{},
-			Validator: &sql_v20211101w.ServersDatabasesSecurityAlertPolicy{},
+			Obj:       new(sql_v1api20211101.ServersDatabasesSecurityAlertPolicy),
+			Defaulter: &sql_v1api20211101w.ServersDatabasesSecurityAlertPolicy{},
+			Validator: &sql_v1api20211101w.ServersDatabasesSecurityAlertPolicy{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersDatabasesTransparentDataEncryption),
-			Defaulter: &sql_v20211101w.ServersDatabasesTransparentDataEncryption{},
-			Validator: &sql_v20211101w.ServersDatabasesTransparentDataEncryption{},
+			Obj:       new(sql_v1api20211101.ServersDatabasesTransparentDataEncryption),
+			Defaulter: &sql_v1api20211101w.ServersDatabasesTransparentDataEncryption{},
+			Validator: &sql_v1api20211101w.ServersDatabasesTransparentDataEncryption{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersDatabasesVulnerabilityAssessment),
-			Defaulter: &sql_v20211101w.ServersDatabasesVulnerabilityAssessment{},
-			Validator: &sql_v20211101w.ServersDatabasesVulnerabilityAssessment{},
+			Obj:       new(sql_v1api20211101.ServersDatabasesVulnerabilityAssessment),
+			Defaulter: &sql_v1api20211101w.ServersDatabasesVulnerabilityAssessment{},
+			Validator: &sql_v1api20211101w.ServersDatabasesVulnerabilityAssessment{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersElasticPool),
-			Defaulter: &sql_v20211101w.ServersElasticPool{},
-			Validator: &sql_v20211101w.ServersElasticPool{},
+			Obj:       new(sql_v1api20211101.ServersElasticPool),
+			Defaulter: &sql_v1api20211101w.ServersElasticPool{},
+			Validator: &sql_v1api20211101w.ServersElasticPool{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersFailoverGroup),
-			Defaulter: &sql_v20211101w.ServersFailoverGroup{},
-			Validator: &sql_v20211101w.ServersFailoverGroup{},
+			Obj:       new(sql_v1api20211101.ServersFailoverGroup),
+			Defaulter: &sql_v1api20211101w.ServersFailoverGroup{},
+			Validator: &sql_v1api20211101w.ServersFailoverGroup{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersFirewallRule),
-			Defaulter: &sql_v20211101w.ServersFirewallRule{},
-			Validator: &sql_v20211101w.ServersFirewallRule{},
+			Obj:       new(sql_v1api20211101.ServersFirewallRule),
+			Defaulter: &sql_v1api20211101w.ServersFirewallRule{},
+			Validator: &sql_v1api20211101w.ServersFirewallRule{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersIPV6FirewallRule),
-			Defaulter: &sql_v20211101w.ServersIPV6FirewallRule{},
-			Validator: &sql_v20211101w.ServersIPV6FirewallRule{},
+			Obj:       new(sql_v1api20211101.ServersIPV6FirewallRule),
+			Defaulter: &sql_v1api20211101w.ServersIPV6FirewallRule{},
+			Validator: &sql_v1api20211101w.ServersIPV6FirewallRule{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersOutboundFirewallRule),
-			Defaulter: &sql_v20211101w.ServersOutboundFirewallRule{},
-			Validator: &sql_v20211101w.ServersOutboundFirewallRule{},
+			Obj:       new(sql_v1api20211101.ServersOutboundFirewallRule),
+			Defaulter: &sql_v1api20211101w.ServersOutboundFirewallRule{},
+			Validator: &sql_v1api20211101w.ServersOutboundFirewallRule{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersSecurityAlertPolicy),
-			Defaulter: &sql_v20211101w.ServersSecurityAlertPolicy{},
-			Validator: &sql_v20211101w.ServersSecurityAlertPolicy{},
+			Obj:       new(sql_v1api20211101.ServersSecurityAlertPolicy),
+			Defaulter: &sql_v1api20211101w.ServersSecurityAlertPolicy{},
+			Validator: &sql_v1api20211101w.ServersSecurityAlertPolicy{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersVirtualNetworkRule),
-			Defaulter: &sql_v20211101w.ServersVirtualNetworkRule{},
-			Validator: &sql_v20211101w.ServersVirtualNetworkRule{},
+			Obj:       new(sql_v1api20211101.ServersVirtualNetworkRule),
+			Defaulter: &sql_v1api20211101w.ServersVirtualNetworkRule{},
+			Validator: &sql_v1api20211101w.ServersVirtualNetworkRule{},
 		},
 		&registration.KnownType{
-			Obj:       new(sql_v20211101.ServersVulnerabilityAssessment),
-			Defaulter: &sql_v20211101w.ServersVulnerabilityAssessment{},
-			Validator: &sql_v20211101w.ServersVulnerabilityAssessment{},
+			Obj:       new(sql_v1api20211101.ServersVulnerabilityAssessment),
+			Defaulter: &sql_v1api20211101w.ServersVulnerabilityAssessment{},
+			Validator: &sql_v1api20211101w.ServersVulnerabilityAssessment{},
 		})
 	result = append(
 		result,
-		&registration.KnownType{Obj: new(sql_v20211101s.Server)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersAdministrator)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersAdvancedThreatProtectionSetting)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersAuditingSetting)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersAzureADOnlyAuthentication)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersConnectionPolicy)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersDatabase)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersDatabasesAdvancedThreatProtectionSetting)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersDatabasesAuditingSetting)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersDatabasesBackupLongTermRetentionPolicy)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersDatabasesBackupShortTermRetentionPolicy)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersDatabasesSecurityAlertPolicy)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersDatabasesTransparentDataEncryption)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersDatabasesVulnerabilityAssessment)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersElasticPool)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersFailoverGroup)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersFirewallRule)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersIPV6FirewallRule)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersOutboundFirewallRule)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersSecurityAlertPolicy)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersVirtualNetworkRule)},
-		&registration.KnownType{Obj: new(sql_v20211101s.ServersVulnerabilityAssessment)})
+		&registration.KnownType{Obj: new(sql_v1api20211101s.Server)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersAdministrator)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersAdvancedThreatProtectionSetting)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersAuditingSetting)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersAzureADOnlyAuthentication)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersConnectionPolicy)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersDatabase)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersDatabasesAdvancedThreatProtectionSetting)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersDatabasesAuditingSetting)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersDatabasesBackupLongTermRetentionPolicy)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersDatabasesBackupShortTermRetentionPolicy)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersDatabasesSecurityAlertPolicy)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersDatabasesTransparentDataEncryption)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersDatabasesVulnerabilityAssessment)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersElasticPool)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersFailoverGroup)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersFirewallRule)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersIPV6FirewallRule)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersOutboundFirewallRule)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersSecurityAlertPolicy)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersVirtualNetworkRule)},
+		&registration.KnownType{Obj: new(sql_v1api20211101s.ServersVulnerabilityAssessment)})
+	result = append(
+		result,
+		&registration.KnownType{
+			Obj:       new(sql_v20211101.ManagedInstance),
+			Defaulter: &sql_v20211101w.ManagedInstance{},
+			Validator: &sql_v20211101w.ManagedInstance{},
+		},
+		&registration.KnownType{
+			Obj:       new(sql_v20211101.ManagedInstancesAdministrator),
+			Defaulter: &sql_v20211101w.ManagedInstancesAdministrator{},
+			Validator: &sql_v20211101w.ManagedInstancesAdministrator{},
+		},
+		&registration.KnownType{
+			Obj:       new(sql_v20211101.ManagedInstancesAzureADOnlyAuthentication),
+			Defaulter: &sql_v20211101w.ManagedInstancesAzureADOnlyAuthentication{},
+			Validator: &sql_v20211101w.ManagedInstancesAzureADOnlyAuthentication{},
+		},
+		&registration.KnownType{
+			Obj:       new(sql_v20211101.ManagedInstancesDatabase),
+			Defaulter: &sql_v20211101w.ManagedInstancesDatabase{},
+			Validator: &sql_v20211101w.ManagedInstancesDatabase{},
+		},
+		&registration.KnownType{
+			Obj:       new(sql_v20211101.ManagedInstancesDatabasesSecurityAlertPolicy),
+			Defaulter: &sql_v20211101w.ManagedInstancesDatabasesSecurityAlertPolicy{},
+			Validator: &sql_v20211101w.ManagedInstancesDatabasesSecurityAlertPolicy{},
+		},
+		&registration.KnownType{
+			Obj:       new(sql_v20211101.ManagedInstancesDatabasesTransparentDataEncryption),
+			Defaulter: &sql_v20211101w.ManagedInstancesDatabasesTransparentDataEncryption{},
+			Validator: &sql_v20211101w.ManagedInstancesDatabasesTransparentDataEncryption{},
+		},
+		&registration.KnownType{
+			Obj:       new(sql_v20211101.ManagedInstancesDatabasesVulnerabilityAssessment),
+			Defaulter: &sql_v20211101w.ManagedInstancesDatabasesVulnerabilityAssessment{},
+			Validator: &sql_v20211101w.ManagedInstancesDatabasesVulnerabilityAssessment{},
+		},
+		&registration.KnownType{
+			Obj:       new(sql_v20211101.ManagedInstancesVulnerabilityAssessment),
+			Defaulter: &sql_v20211101w.ManagedInstancesVulnerabilityAssessment{},
+			Validator: &sql_v20211101w.ManagedInstancesVulnerabilityAssessment{},
+		})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(sql_v20211101s.ManagedInstance)},
+		&registration.KnownType{Obj: new(sql_v20211101s.ManagedInstancesAdministrator)},
+		&registration.KnownType{Obj: new(sql_v20211101s.ManagedInstancesAzureADOnlyAuthentication)},
+		&registration.KnownType{Obj: new(sql_v20211101s.ManagedInstancesDatabase)},
+		&registration.KnownType{Obj: new(sql_v20211101s.ManagedInstancesDatabasesSecurityAlertPolicy)},
+		&registration.KnownType{Obj: new(sql_v20211101s.ManagedInstancesDatabasesTransparentDataEncryption)},
+		&registration.KnownType{Obj: new(sql_v20211101s.ManagedInstancesDatabasesVulnerabilityAssessment)},
+		&registration.KnownType{Obj: new(sql_v20211101s.ManagedInstancesVulnerabilityAssessment)})
 	result = append(
 		result,
 		&registration.KnownType{
@@ -6681,6 +6845,8 @@ func createScheme() *runtime.Scheme {
 	_ = signalrservice_v20211001s.AddToScheme(scheme)
 	_ = signalrservice_v20240301.AddToScheme(scheme)
 	_ = signalrservice_v20240301s.AddToScheme(scheme)
+	_ = sql_v1api20211101.AddToScheme(scheme)
+	_ = sql_v1api20211101s.AddToScheme(scheme)
 	_ = sql_v20211101.AddToScheme(scheme)
 	_ = sql_v20211101s.AddToScheme(scheme)
 	_ = storage_v1api20210401.AddToScheme(scheme)
@@ -6939,6 +7105,14 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &signalrservice_customizations.CustomDomainExtension{})
 	result = append(result, &signalrservice_customizations.ReplicaExtension{})
 	result = append(result, &signalrservice_customizations.SignalRExtension{})
+	result = append(result, &sql_customizations.ManagedInstanceExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesAdministratorExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesAzureADOnlyAuthenticationExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesDatabaseExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesDatabasesSecurityAlertPolicyExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesDatabasesTransparentDataEncryptionExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesDatabasesVulnerabilityAssessmentExtension{})
+	result = append(result, &sql_customizations.ManagedInstancesVulnerabilityAssessmentExtension{})
 	result = append(result, &sql_customizations.ServerExtension{})
 	result = append(result, &sql_customizations.ServersAdministratorExtension{})
 	result = append(result, &sql_customizations.ServersAdvancedThreatProtectionSettingExtension{})
@@ -11120,9 +11294,9 @@ func indexSignalrserviceCustomCertificateKeyVaultBaseUriFromConfig(rawObj client
 	return obj.Spec.KeyVaultBaseUriFromConfig.Index()
 }
 
-// indexSqlServerAdministratorLoginPassword an index function for sql_v20211101s.Server .spec.administratorLoginPassword
-func indexSqlServerAdministratorLoginPassword(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.Server)
+// indexSqlManagedInstanceAdministratorLoginPassword an index function for sql_v20211101s.ManagedInstance .spec.administratorLoginPassword
+func indexSqlManagedInstanceAdministratorLoginPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20211101s.ManagedInstance)
 	if !ok {
 		return nil
 	}
@@ -11132,9 +11306,9 @@ func indexSqlServerAdministratorLoginPassword(rawObj client.Object) []string {
 	return obj.Spec.AdministratorLoginPassword.Index()
 }
 
-// indexSqlServersAdministratorSidFromConfig an index function for sql_v20211101s.ServersAdministrator .spec.sidFromConfig
-func indexSqlServersAdministratorSidFromConfig(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersAdministrator)
+// indexSqlManagedInstancesAdministratorSidFromConfig an index function for sql_v20211101s.ManagedInstancesAdministrator .spec.sidFromConfig
+func indexSqlManagedInstancesAdministratorSidFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20211101s.ManagedInstancesAdministrator)
 	if !ok {
 		return nil
 	}
@@ -11144,9 +11318,9 @@ func indexSqlServersAdministratorSidFromConfig(rawObj client.Object) []string {
 	return obj.Spec.SidFromConfig.Index()
 }
 
-// indexSqlServersAdministratorTenantIdFromConfig an index function for sql_v20211101s.ServersAdministrator .spec.tenantIdFromConfig
-func indexSqlServersAdministratorTenantIdFromConfig(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersAdministrator)
+// indexSqlManagedInstancesAdministratorTenantIdFromConfig an index function for sql_v20211101s.ManagedInstancesAdministrator .spec.tenantIdFromConfig
+func indexSqlManagedInstancesAdministratorTenantIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20211101s.ManagedInstancesAdministrator)
 	if !ok {
 		return nil
 	}
@@ -11156,57 +11330,33 @@ func indexSqlServersAdministratorTenantIdFromConfig(rawObj client.Object) []stri
 	return obj.Spec.TenantIdFromConfig.Index()
 }
 
-// indexSqlServersAuditingSettingStorageAccountAccessKey an index function for sql_v20211101s.ServersAuditingSetting .spec.storageAccountAccessKey
-func indexSqlServersAuditingSettingStorageAccountAccessKey(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersAuditingSetting)
+// indexSqlManagedInstancesDatabaseStorageContainerSasToken an index function for sql_v20211101s.ManagedInstancesDatabase .spec.storageContainerSasToken
+func indexSqlManagedInstancesDatabaseStorageContainerSasToken(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20211101s.ManagedInstancesDatabase)
 	if !ok {
 		return nil
 	}
-	if obj.Spec.StorageAccountAccessKey == nil {
+	if obj.Spec.StorageContainerSasToken == nil {
 		return nil
 	}
-	return obj.Spec.StorageAccountAccessKey.Index()
+	return obj.Spec.StorageContainerSasToken.Index()
 }
 
-// indexSqlServersDatabasesAuditingSettingStorageAccountAccessKey an index function for sql_v20211101s.ServersDatabasesAuditingSetting .spec.storageAccountAccessKey
-func indexSqlServersDatabasesAuditingSettingStorageAccountAccessKey(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersDatabasesAuditingSetting)
+// indexSqlManagedInstancesDatabaseStorageContainerUriFromConfig an index function for sql_v20211101s.ManagedInstancesDatabase .spec.storageContainerUriFromConfig
+func indexSqlManagedInstancesDatabaseStorageContainerUriFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20211101s.ManagedInstancesDatabase)
 	if !ok {
 		return nil
 	}
-	if obj.Spec.StorageAccountAccessKey == nil {
+	if obj.Spec.StorageContainerUriFromConfig == nil {
 		return nil
 	}
-	return obj.Spec.StorageAccountAccessKey.Index()
+	return obj.Spec.StorageContainerUriFromConfig.Index()
 }
 
-// indexSqlServersDatabasesSecurityAlertPolicyStorageAccountAccessKey an index function for sql_v20211101s.ServersDatabasesSecurityAlertPolicy .spec.storageAccountAccessKey
-func indexSqlServersDatabasesSecurityAlertPolicyStorageAccountAccessKey(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersDatabasesSecurityAlertPolicy)
-	if !ok {
-		return nil
-	}
-	if obj.Spec.StorageAccountAccessKey == nil {
-		return nil
-	}
-	return obj.Spec.StorageAccountAccessKey.Index()
-}
-
-// indexSqlServersDatabasesVulnerabilityAssessmentStorageAccountAccessKey an index function for sql_v20211101s.ServersDatabasesVulnerabilityAssessment .spec.storageAccountAccessKey
-func indexSqlServersDatabasesVulnerabilityAssessmentStorageAccountAccessKey(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersDatabasesVulnerabilityAssessment)
-	if !ok {
-		return nil
-	}
-	if obj.Spec.StorageAccountAccessKey == nil {
-		return nil
-	}
-	return obj.Spec.StorageAccountAccessKey.Index()
-}
-
-// indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerPathFromConfig an index function for sql_v20211101s.ServersDatabasesVulnerabilityAssessment .spec.storageContainerPathFromConfig
-func indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerPathFromConfig(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersDatabasesVulnerabilityAssessment)
+// indexSqlManagedInstancesVulnerabilityAssessmentStorageContainerPathFromConfig an index function for sql_v20211101s.ManagedInstancesVulnerabilityAssessment .spec.storageContainerPathFromConfig
+func indexSqlManagedInstancesVulnerabilityAssessmentStorageContainerPathFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20211101s.ManagedInstancesVulnerabilityAssessment)
 	if !ok {
 		return nil
 	}
@@ -11216,9 +11366,9 @@ func indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerPathFromConf
 	return obj.Spec.StorageContainerPathFromConfig.Index()
 }
 
-// indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerSasKey an index function for sql_v20211101s.ServersDatabasesVulnerabilityAssessment .spec.storageContainerSasKey
-func indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerSasKey(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersDatabasesVulnerabilityAssessment)
+// indexSqlManagedInstancesVulnerabilityAssessmentStorageContainerSasKey an index function for sql_v20211101s.ManagedInstancesVulnerabilityAssessment .spec.storageContainerSasKey
+func indexSqlManagedInstancesVulnerabilityAssessmentStorageContainerSasKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v20211101s.ManagedInstancesVulnerabilityAssessment)
 	if !ok {
 		return nil
 	}
@@ -11228,9 +11378,45 @@ func indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerSasKey(rawOb
 	return obj.Spec.StorageContainerSasKey.Index()
 }
 
-// indexSqlServersSecurityAlertPolicyStorageAccountAccessKey an index function for sql_v20211101s.ServersSecurityAlertPolicy .spec.storageAccountAccessKey
-func indexSqlServersSecurityAlertPolicyStorageAccountAccessKey(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersSecurityAlertPolicy)
+// indexSqlServerAdministratorLoginPassword an index function for sql_v1api20211101s.Server .spec.administratorLoginPassword
+func indexSqlServerAdministratorLoginPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.Server)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.AdministratorLoginPassword == nil {
+		return nil
+	}
+	return obj.Spec.AdministratorLoginPassword.Index()
+}
+
+// indexSqlServersAdministratorSidFromConfig an index function for sql_v1api20211101s.ServersAdministrator .spec.sidFromConfig
+func indexSqlServersAdministratorSidFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersAdministrator)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.SidFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.SidFromConfig.Index()
+}
+
+// indexSqlServersAdministratorTenantIdFromConfig an index function for sql_v1api20211101s.ServersAdministrator .spec.tenantIdFromConfig
+func indexSqlServersAdministratorTenantIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersAdministrator)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TenantIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.TenantIdFromConfig.Index()
+}
+
+// indexSqlServersAuditingSettingStorageAccountAccessKey an index function for sql_v1api20211101s.ServersAuditingSetting .spec.storageAccountAccessKey
+func indexSqlServersAuditingSettingStorageAccountAccessKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersAuditingSetting)
 	if !ok {
 		return nil
 	}
@@ -11240,9 +11426,9 @@ func indexSqlServersSecurityAlertPolicyStorageAccountAccessKey(rawObj client.Obj
 	return obj.Spec.StorageAccountAccessKey.Index()
 }
 
-// indexSqlServersVulnerabilityAssessmentStorageAccountAccessKey an index function for sql_v20211101s.ServersVulnerabilityAssessment .spec.storageAccountAccessKey
-func indexSqlServersVulnerabilityAssessmentStorageAccountAccessKey(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersVulnerabilityAssessment)
+// indexSqlServersDatabasesAuditingSettingStorageAccountAccessKey an index function for sql_v1api20211101s.ServersDatabasesAuditingSetting .spec.storageAccountAccessKey
+func indexSqlServersDatabasesAuditingSettingStorageAccountAccessKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersDatabasesAuditingSetting)
 	if !ok {
 		return nil
 	}
@@ -11252,9 +11438,33 @@ func indexSqlServersVulnerabilityAssessmentStorageAccountAccessKey(rawObj client
 	return obj.Spec.StorageAccountAccessKey.Index()
 }
 
-// indexSqlServersVulnerabilityAssessmentStorageContainerPathFromConfig an index function for sql_v20211101s.ServersVulnerabilityAssessment .spec.storageContainerPathFromConfig
-func indexSqlServersVulnerabilityAssessmentStorageContainerPathFromConfig(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersVulnerabilityAssessment)
+// indexSqlServersDatabasesSecurityAlertPolicyStorageAccountAccessKey an index function for sql_v1api20211101s.ServersDatabasesSecurityAlertPolicy .spec.storageAccountAccessKey
+func indexSqlServersDatabasesSecurityAlertPolicyStorageAccountAccessKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersDatabasesSecurityAlertPolicy)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.StorageAccountAccessKey == nil {
+		return nil
+	}
+	return obj.Spec.StorageAccountAccessKey.Index()
+}
+
+// indexSqlServersDatabasesVulnerabilityAssessmentStorageAccountAccessKey an index function for sql_v1api20211101s.ServersDatabasesVulnerabilityAssessment .spec.storageAccountAccessKey
+func indexSqlServersDatabasesVulnerabilityAssessmentStorageAccountAccessKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersDatabasesVulnerabilityAssessment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.StorageAccountAccessKey == nil {
+		return nil
+	}
+	return obj.Spec.StorageAccountAccessKey.Index()
+}
+
+// indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerPathFromConfig an index function for sql_v1api20211101s.ServersDatabasesVulnerabilityAssessment .spec.storageContainerPathFromConfig
+func indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerPathFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersDatabasesVulnerabilityAssessment)
 	if !ok {
 		return nil
 	}
@@ -11264,9 +11474,57 @@ func indexSqlServersVulnerabilityAssessmentStorageContainerPathFromConfig(rawObj
 	return obj.Spec.StorageContainerPathFromConfig.Index()
 }
 
-// indexSqlServersVulnerabilityAssessmentStorageContainerSasKey an index function for sql_v20211101s.ServersVulnerabilityAssessment .spec.storageContainerSasKey
+// indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerSasKey an index function for sql_v1api20211101s.ServersDatabasesVulnerabilityAssessment .spec.storageContainerSasKey
+func indexSqlServersDatabasesVulnerabilityAssessmentStorageContainerSasKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersDatabasesVulnerabilityAssessment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.StorageContainerSasKey == nil {
+		return nil
+	}
+	return obj.Spec.StorageContainerSasKey.Index()
+}
+
+// indexSqlServersSecurityAlertPolicyStorageAccountAccessKey an index function for sql_v1api20211101s.ServersSecurityAlertPolicy .spec.storageAccountAccessKey
+func indexSqlServersSecurityAlertPolicyStorageAccountAccessKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersSecurityAlertPolicy)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.StorageAccountAccessKey == nil {
+		return nil
+	}
+	return obj.Spec.StorageAccountAccessKey.Index()
+}
+
+// indexSqlServersVulnerabilityAssessmentStorageAccountAccessKey an index function for sql_v1api20211101s.ServersVulnerabilityAssessment .spec.storageAccountAccessKey
+func indexSqlServersVulnerabilityAssessmentStorageAccountAccessKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersVulnerabilityAssessment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.StorageAccountAccessKey == nil {
+		return nil
+	}
+	return obj.Spec.StorageAccountAccessKey.Index()
+}
+
+// indexSqlServersVulnerabilityAssessmentStorageContainerPathFromConfig an index function for sql_v1api20211101s.ServersVulnerabilityAssessment .spec.storageContainerPathFromConfig
+func indexSqlServersVulnerabilityAssessmentStorageContainerPathFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersVulnerabilityAssessment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.StorageContainerPathFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.StorageContainerPathFromConfig.Index()
+}
+
+// indexSqlServersVulnerabilityAssessmentStorageContainerSasKey an index function for sql_v1api20211101s.ServersVulnerabilityAssessment .spec.storageContainerSasKey
 func indexSqlServersVulnerabilityAssessmentStorageContainerSasKey(rawObj client.Object) []string {
-	obj, ok := rawObj.(*sql_v20211101s.ServersVulnerabilityAssessment)
+	obj, ok := rawObj.(*sql_v1api20211101s.ServersVulnerabilityAssessment)
 	if !ok {
 		return nil
 	}

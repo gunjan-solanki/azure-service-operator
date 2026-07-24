@@ -5042,6 +5042,58 @@ objectModelConfiguration:
 #      Servers_Databases_WorkloadGroups_WorkloadClassifier:
 #        $exportAs: ServersDatabasesWorkloadGroupsWorkloadClassifier
 #        $supportedFrom: v2.0.0
+
+      # ── Managed Instance resources ──
+      ManagedInstance:
+        $exportAs: ManagedInstance
+        $supportedFrom: v2.19.0
+        $generatedConfigs:
+          FullyQualifiedDomainName: $.Status.FullyQualifiedDomainName
+      ManagedInstanceProperties:
+        AdministratorLoginPassword:
+          $isSecret: true
+        # InstancePoolId and MaintenanceConfigurationId are ARM IDs not marked in Swagger
+        InstancePoolId:
+          $referenceType: arm
+        MaintenanceConfigurationId:
+          $referenceType: arm
+      ManagedInstances_Database:
+        $exportAs: ManagedInstancesDatabase
+        $supportedFrom: v2.19.0
+      ManagedDatabaseProperties:
+        StorageContainerSasToken:
+          $isSecret: true
+        StorageContainerUri:
+          $importConfigMapMode: optional
+      ManagedInstances_Administrator:
+        $exportAs: ManagedInstancesAdministrator
+        $supportedFrom: v2.19.0
+      ManagedInstanceAdministratorProperties:
+        Sid:
+          $importConfigMapMode: optional
+        TenantId:
+          $importConfigMapMode: optional
+      ManagedInstances_AzureADOnlyAuthentication:
+        $exportAs: ManagedInstancesAzureADOnlyAuthentication
+        $supportedFrom: v2.19.0
+      ManagedInstances_VulnerabilityAssessment:
+        $exportAs: ManagedInstancesVulnerabilityAssessment
+        $supportedFrom: v2.19.0
+      ManagedInstanceVulnerabilityAssessmentProperties:
+        StorageContainerPath:
+          $importConfigMapMode: optional
+        StorageContainerSasKey:
+          $isSecret: true
+      ManagedInstances_Databases_SecurityAlertPolicy:
+        $exportAs: ManagedInstancesDatabasesSecurityAlertPolicy
+        $supportedFrom: v2.19.0
+      ManagedInstances_Databases_TransparentDataEncryption:
+        $exportAs: ManagedInstancesDatabasesTransparentDataEncryption
+        $supportedFrom: v2.19.0
+      ManagedInstances_Databases_VulnerabilityAssessment:
+        $exportAs: ManagedInstancesDatabasesVulnerabilityAssessment
+        $supportedFrom: v2.19.0
+
   storage:
     $payloadType: explicitCollections
     2021-04-01:

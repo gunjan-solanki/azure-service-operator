@@ -816,3 +816,19 @@ ServersVulnerabilityAssessment: Resource
     ├── StorageContainerPath: *string
     └── Type: *string
 
+augmentConversionForResourceIdentity: Interface
+
+augmentConversionForResourceIdentity_STATUS: Interface
+
+augmentConversionForSku: Interface
+
+augmentConversionForSku_STATUS: Interface
+
+augmentConversionForUserAssignedIdentityDetails: Interface
+
+augmentConversionForUserIdentity_STATUS: Interface
+
+augmentConversionForVulnerabilityAssessmentRecurringScansProperties: Interface
+
+augmentConversionForVulnerabilityAssessmentRecurringScansProperties_STATUS: Interface
+
